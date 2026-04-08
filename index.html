@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cha-Ching — Built for the way you actually earn.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0E1117;
+      --bg2: #141820;
+      --bg3: #1C2130;
+      --border: rgba(255,255,255,0.07);
+      --border-accent: rgba(0,214,143,0.25);
+      --teal: #00D68F;
+      --teal-dim: rgba(0,214,143,0.12);
+      --teal-glow: rgba(0,214,143,0.35);
+      --blue: #3B82F6;
+      --blue-dim: rgba(59,130,246,0.12);
+      --text: #F8FAFC;
+      --text-muted: #64748B;
+      --text-secondary: #94A3B8;
+      --red: #F87171;
+      --amber: #FBBF24;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Grid texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow effect top */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(0,214,143,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14,17,23,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: #0E1117;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      color: var(--teal);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal);
+      color: #0E1117;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      padding: 8px 18px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .nav-cta:hover {
+      background: #00f0a0;
+      transform: translateY(-1px);
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      padding: 140px 0 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--teal);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-accent);
+      background: var(--teal-dim);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline .accent {
+      color: var(--teal);
+      position: relative;
+    }
+
+    .hero-subhead {
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    .hero-subhead strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .capture-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      transition: border-color 0.2s;
+    }
+
+    .input-row:focus-within {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+    }
+
+    .capture-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .capture-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .capture-btn {
+      background: var(--teal);
+      border: none;
+      color: #0E1117;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      padding: 14px 24px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .capture-btn:hover {
+      background: #00f0a0;
+    }
+
+    .capture-trust {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .capture-trust span {
+      color: var(--teal);
+    }
+
+    /* Success state */
+    .capture-success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-accent);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--teal);
+    }
+
+    .capture-success.show {
+      display: flex;
+    }
+
+    /* ───── DASHBOARD PREVIEW ───── */
+    .hero-visual {
+      position: relative;
+    }
+
+    .dashboard-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dashboard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--blue), transparent);
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dash-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dash-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--teal);
+      background: var(--teal-dim);
+      padding: 3px 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .dash-body { padding: 20px; }
+
+    .safe-to-spend {
+      margin-bottom: 24px;
+    }
+
+    .sts-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .sts-amount {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--teal);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .sts-amount sup {
+      font-size: 18px;
+      vertical-align: super;
+      opacity: 0.7;
+    }
+
+    .sts-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .sts-bar {
+      height: 3px;
+      background: var(--bg3);
+      margin-top: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sts-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #00a870);
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s;
+    }
+
+    .sts-bar-fill.animate { width: 67%; }
+
+    .accounts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg3);
+      transition: background 0.15s;
+    }
+
+    .account-row:hover { background: rgba(255,255,255,0.04); }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .acc-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .acc-icon.revolut { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+    .acc-icon.wise { background: rgba(0,180,150,0.12); color: #00B496; }
+    .acc-icon.ib { background: rgba(59,130,246,0.12); color: var(--blue); }
+
+    .acc-name {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .acc-currency {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .acc-balance {
+      text-align: right;
+    }
+
+    .acc-amount {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .acc-converted {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .acc-change {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--teal);
+    }
+
+    .acc-change.negative { color: var(--red); }
+
+    /* ───── TRUST BAR ───── */
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .trust-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .trust-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 40px;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+    }
+
+    .trust-icon {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .trust-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+
+    .trust-text strong {
+      color: var(--text);
+    }
+
+    /* ───── VALUE PROPS ───── */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 56px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .value-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .value-card.visible {
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .value-card:nth-child(2) { animation-delay: 0.1s; }
+    .value-card:nth-child(3) { animation-delay: 0.2s; }
+
+    .value-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .value-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .value-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .value-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .value-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .value-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .value-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      background: var(--bg3);
+      padding: 4px 8px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ───── SOCIAL PROOF ───── */
+    .social-proof {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .proof-number {
+      font-family: var(--font-mono);
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: -4px;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .proof-number .count { color: var(--teal); }
+    .proof-number .plus { color: var(--teal); font-size: 0.5em; }
+
+    .proof-label {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .proof-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .proof-avatars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: -8px;
+      margin-top: 24px;
+    }
+
+    .avatar-stack {
+      display: flex;
+      margin-right: 12px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .avatar:first-child { margin-left: 0; }
+    .avatar.a1 { background: #2D4A3E; color: var(--teal); }
+    .avatar.a2 { background: #1E3A5F; color: var(--blue); }
+    .avatar.a3 { background: #3D2B1F; color: var(--amber); }
+    .avatar.a4 { background: #3B2347; color: #C084FC; }
+    .avatar.a5 { background: #2A3545; color: var(--text-secondary); }
+
+    /* ───── HOW IT WORKS ───── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .step-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 32px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: -2px;
+    }
+
+    .step-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--teal-dim);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .step-arrow {
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 18px;
+    }
+
+    /* ───── BOTTOM CAPTURE ───── */
+    .bottom-capture {
+      padding: 96px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .bottom-capture::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(0,214,143,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .bottom-capture .section-title {
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+
+    .bottom-capture .section-sub {
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .bottom-form {
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-form .capture-form {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--teal);
+      background: var(--teal-dim);
+      border: 1px solid var(--border-accent);
+      padding: 4px 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ───── SCROLL ANIMATIONS ───── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 120px 0 60px;
+      }
+
+      .hero-visual { order: -1; }
+
+      .dashboard-card { max-width: 100%; }
+
+      .value-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-arrow { display: none; }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .footer-left {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-headline { letter-spacing: -1.5px; }
+      .input-row { flex-direction: column; }
+      .capture-btn { padding: 12px; }
+      .section { padding: 64px 0; }
+      .proof-number { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-mark">¢¢</div>
+          <span class="logo-text">Cha<span>-Ching</span></span>
+        </a>
+        <a href="#waitlist" class="nav-cta">Join Waitlist →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section>
+    <div class="container">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-eyebrow">Now in early access</div>
+          <h1 class="hero-headline">
+            Built for<br>the way you<br><span class="accent">actually earn.</span>
+          </h1>
+          <p class="hero-subhead">
+            Personal finance for <strong>people without a paycheck.</strong>
+            Variable income, multi-currency, no banker assumptions.
+            Finally.
+          </p>
+
+          <form class="capture-form" id="hero-form" onsubmit="handleSubmit(event, 'hero')">
+            <div class="input-row">
+              <input
+                type="email"
+                class="capture-input"
+                placeholder="your@email.com"
+                required
+                autocomplete="email"
+              >
+              <button type="submit" class="capture-btn">Join Waitlist →</button>
+            </div>
+            <div class="capture-success" id="hero-success">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2 7L5.5 10.5L12 4" stroke="#00D68F" stroke-width="1.5" stroke-linecap="square"/>
+              </svg>
+              You're on the list. We'll be in touch.
+            </div>
+            <p class="capture-trust">
+              <span>No credit card.</span> Cancel anytime. EU data residency.
+            </p>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dashboard-card">
+            <div class="dash-header">
+              <span class="dash-title">Portfolio Overview</span>
+              <span class="dash-badge">● LIVE</span>
+            </div>
+            <div class="dash-body">
+              <div class="safe-to-spend">
+                <div class="sts-label">Safe to Spend This Month</div>
+                <div class="sts-amount"><sup>€</sup>2,840</div>
+                <div class="sts-sub">Based on your income patterns + committed expenses</div>
+                <div class="sts-bar">
+                  <div class="sts-bar-fill" id="sts-fill"></div>
+                </div>
+              </div>
+              <div class="accounts-list">
+                <div class="account-row">
+                  <div class="acc-left">
+                    <div class="acc-icon revolut">REV</div>
+                    <div>
+                      <div class="acc-name">Revolut</div>
+                      <div class="acc-currency">EUR · GBP · USD</div>
+                    </div>
+                  </div>
+                  <div class="acc-balance">
+                    <div class="acc-amount">€4,210.00</div>
+                    <div class="acc-change">+€1,200 this mo.</div>
+                  </div>
+                </div>
+                <div class="account-row">
+                  <div class="acc-left">
+                    <div class="acc-icon wise">WSE</div>
+                    <div>
+                      <div class="acc-name">Wise</div>
+                      <div class="acc-currency">USD · SGD</div>
+                    </div>
+                  </div>
+                  <div class="acc-balance">
+                    <div class="acc-amount">$3,840.00</div>
+                    <div class="acc-converted">≈ €3,521</div>
+                  </div>
+                </div>
+                <div class="account-row">
+                  <div class="acc-left">
+                    <div class="acc-icon ib">IB</div>
+                    <div>
+                      <div class="acc-name">ING Bank</div>
+                      <div class="acc-currency">EUR</div>
+                    </div>
+                  </div>
+                  <div class="acc-balance">
+                    <div class="acc-amount">€1,050.00</div>
+                    <div class="acc-change negative">−€320 this mo.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-track" id="trust-track">
+      <!-- items duplicated for seamless loop -->
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1L8.5 5H13L9.5 7.5L11 11.5L7 9L3 11.5L4.5 7.5L1 5H5.5L7 1Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="trust-text"><strong>Enable Banking</strong> · EU-regulated open banking</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="3" y="6" width="8" height="7" rx="0" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5 6V4a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="trust-text">Read-only access — <strong>we cannot move your money</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="trust-text">Flat subscription — <strong>you pay us, not advertisers</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2h10v10H2z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M2 5h10M5 2v10" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="trust-text">No ads. <strong>No data selling. Ever.</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1.5C4 1.5 1.5 4 1.5 7S4 12.5 7 12.5 12.5 10 12.5 7 10 1.5 7 1.5z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4.5 7h5M7 4.5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="trust-text">Revolut · Wise · EU banks · <strong>more integrations weekly</strong></span>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1L8.5 5H13L9.5 7.5L11 11.5L7 9L3 11.5L4.5 7.5L1 5H5.5L7 1Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="trust-text"><strong>Enable Banking</strong> · EU-regulated open banking</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="3" y="6" width="8" height="7" rx="0" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M5 6V4a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="trust-text">Read-only access — <strong>we cannot move your money</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M7 4v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="trust-text">Flat subscription — <strong>you pay us, not advertisers</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2h10v10H2z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M2 5h10M5 2v10" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="trust-text">No ads. <strong>No data selling. Ever.</strong></span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1.5C4 1.5 1.5 4 1.5 7S4 12.5 7 12.5 12.5 10 12.5 7 10 1.5 7 1.5z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M4.5 7h5M7 4.5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+        <span class="trust-text">Revolut · Wise · EU banks · <strong>more integrations weekly</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUE PROPS -->
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-eyebrow">Why Cha-Ching</p>
+        <h2 class="section-title">Finance tools built<br>for steady paychecks<br>don't work for you.</h2>
+        <p class="section-sub">You earn differently. We built around that reality, not around it.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card reveal">
+          <div class="value-num">01</div>
+          <div class="value-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" stroke="#00D68F" stroke-width="1.5"/>
+              <path d="M2 9h20M7 4v16" stroke="#00D68F" stroke-width="1.5"/>
+              <circle cx="15" cy="14" r="2.5" stroke="#00D68F" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="value-title">Multi-currency, natively</h3>
+          <p class="value-desc">
+            Connect Revolut, Wise, and EU bank accounts in one view.
+            <strong>Real-time FX rates.</strong> No manual conversions.
+            See your total net worth across currencies, always in your base currency.
+          </p>
+          <div class="value-tags">
+            <span class="value-tag">Revolut</span>
+            <span class="value-tag">Wise</span>
+            <span class="value-tag">EU Banks</span>
+            <span class="value-tag">Enable Banking</span>
+          </div>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-num">02</div>
+          <div class="value-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17L9 11L13 15L21 7" stroke="#00D68F" stroke-width="1.5" stroke-linecap="square"/>
+              <circle cx="12" cy="12" r="10" stroke="#00D68F" stroke-width="1.5" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <h3 class="value-title">Safe to spend — for variable income</h3>
+          <p class="value-desc">
+            Not your balance. Not an average. Your <strong>actual safe spending signal</strong>
+            — built from your income pattern, committed expenses, and seasonality.
+            The number you actually need.
+          </p>
+          <div class="value-tags">
+            <span class="value-tag">AI-powered</span>
+            <span class="value-tag">Variable income</span>
+            <span class="value-tag">Pattern learning</span>
+          </div>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-num">03</div>
+          <div class="value-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15 9H22L16.5 13.5L18.5 21L12 17L5.5 21L7.5 13.5L2 9H9L12 2Z" stroke="#00D68F" stroke-width="1.5" stroke-linejoin="miter"/>
+            </svg>
+          </div>
+          <h3 class="value-title">Aligned incentives</h3>
+          <p class="value-desc">
+            You pay a flat subscription. <strong>We make money when you renew,</strong>
+            not when you click an ad or get approved for a loan.
+            No referral fees. No upsells. No data brokering.
+          </p>
+          <div class="value-tags">
+            <span class="value-tag">Flat pricing</span>
+            <span class="value-tag">No ads</span>
+            <span class="value-tag">No data selling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <div class="social-proof">
+    <div class="container">
+      <div class="proof-avatars">
+        <div class="avatar-stack">
+          <div class="avatar a1">SM</div>
+          <div class="avatar a2">JK</div>
+          <div class="avatar a3">AP</div>
+          <div class="avatar a4">LR</div>
+          <div class="avatar a5">+</div>
+        </div>
+      </div>
+      <div class="proof-number">
+        <span class="count" id="count-num">0</span><span class="plus">+</span>
+      </div>
+      <p class="proof-label">freelancers already on the waitlist</p>
+      <p class="proof-sub">Wave refugees · YNAB exiles · Mint survivors</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-eyebrow">How it works</p>
+        <h2 class="section-title">Three steps to<br>financial clarity.</h2>
+        <p class="section-sub">No week-long setup. No accountant required.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal" style="position: relative;">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 10h14M10 3l7 7-7 7" stroke="#00D68F" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Connect your accounts</h3>
+          <p class="step-desc">Link Revolut, Wise, and your EU bank accounts via Enable Banking in under 2 minutes. Secure, EU-regulated, read-only.</p>
+          <span class="step-arrow">→</span>
+        </div>
+        <div class="step-card reveal" style="position: relative;">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="14" height="14" stroke="#00D68F" stroke-width="1.5"/>
+              <path d="M3 8h14M8 3v14" stroke="#00D68F" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="step-title">See your real picture</h3>
+          <p class="step-desc">All accounts, all currencies, one view. Your actual net worth. Where your money actually went. No spreadsheet required.</p>
+          <span class="step-arrow">→</span>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3C6.134 3 3 6.134 3 10s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7z" stroke="#00D68F" stroke-width="1.5"/>
+              <path d="M10 7v3l2.5 2.5" stroke="#00D68F" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Spend with confidence</h3>
+          <p class="step-desc">Check your "safe to spend" number before any big purchase. Know exactly where you stand, even when income is irregular.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CAPTURE -->
+  <section class="bottom-capture" id="waitlist">
+    <div class="container">
+      <p class="section-eyebrow" style="text-align: center; margin-bottom: 16px;">Early Access</p>
+      <h2 class="section-title reveal">Stop guessing.<br>Start knowing.</h2>
+      <p class="section-sub reveal" style="text-align: center;">Join the waitlist. We're rolling out early access to freelancers and independents first.</p>
+      <div class="bottom-form reveal">
+        <form class="capture-form" id="bottom-form" onsubmit="handleSubmit(event, 'bottom')">
+          <div class="input-row">
+            <input
+              type="email"
+              class="capture-input"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+            >
+            <button type="submit" class="capture-btn">Get Early Access →</button>
+          </div>
+          <div class="capture-success" id="bottom-success">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7L5.5 10.5L12 4" stroke="#00D68F" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+            You're on the list. We'll be in touch.
+          </div>
+          <p class="capture-trust" style="text-align: center;">
+            <span>No credit card required.</span> Cancel anytime. EU data residency. GDPR compliant.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <a href="#" class="logo">
+            <div class="logo-mark">¢¢</div>
+            <span class="logo-text">Cha<span>-Ching</span></span>
+          </a>
+          <span class="footer-copy">© 2026 Cha-Ching. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Security</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-badge">EU Data Residency</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── UTM parameter capture ──────────────────────────────────────────────────
+    // Reads UTM params from the URL and stashes them in sessionStorage so they
+    // survive in-page navigation and are available at submit time.
+    (function captureUTM() {
+      const params = new URLSearchParams(window.location.search);
+      const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      utmKeys.forEach(k => {
+        const v = params.get(k);
+        if (v) sessionStorage.setItem(k, v);
+      });
+    })();
+
+    function getUTMParams() {
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      const result = {};
+      keys.forEach(k => {
+        const v = sessionStorage.getItem(k);
+        if (v) result[k] = v;
+      });
+      return result;
+    }
+
+    // ── Formspree endpoint ─────────────────────────────────────────────────────
+    // Replace FORMSPREE_FORM_ID with your actual Formspree form ID
+    // (create one at https://formspree.io — free tier supports up to 50 submissions/month)
+    const FORMSPREE_ENDPOINT = 'https://formsubmit.co/ajax/svmosin@gmail.com';
+
+    // ── Form submission handler ────────────────────────────────────────────────
+    function handleSubmit(e, formId) {
+      e.preventDefault();
+      const form = e.target;
+      const emailInput = form.querySelector('input[type="email"]');
+      const inputRow = form.querySelector('.input-row');
+      const success = document.getElementById(formId + '-success');
+      const btn = form.querySelector('.capture-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      const payload = {
+        email: emailInput.value,
+        form_source: formId,
+        ...getUTMParams()
+      };
+
+      fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (data.ok) {
+            inputRow.style.display = 'none';
+            success.classList.add('show');
+          } else {
+            btn.disabled = false;
+            btn.textContent = formId === 'hero' ? 'Join Waitlist →' : 'Get Early Access →';
+            alert('Something went wrong. Please try again.');
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = formId === 'hero' ? 'Join Waitlist →' : 'Get Early Access →';
+          alert('Something went wrong. Please try again.');
+        });
+    }
+
+    // Animate bar on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const fill = document.getElementById('sts-fill');
+        if (fill) fill.classList.add('animate');
+      }, 500);
+    });
+
+    // Counter animation
+    function animateCounter(el, target, duration) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          start = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(start).toLocaleString();
+      }, 16);
+    }
+
+    // Intersection observer for scroll reveals + counter
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target, 1200, 1800);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const countEl = document.getElementById('count-num');
+    if (countEl) counterObserver.observe(countEl);
+  </script>
+</body>
+</html>
